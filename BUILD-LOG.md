@@ -24,6 +24,18 @@ its own sake does not count, and exact ties go to the smaller text.
   gate. sha256 87a690740bf56b2809214ab3b12cbd5d9323352528f233252fbb8a26fd970c6d.
 - Kit: fresh download 26 Nov ~23:19 WAT from the CLI's own kit endpoint
   (`https://make.fun/c/make-the-ai-judge-feel-thankful-20261127-1600/kit`).
+- Kit check (local, 26 Nov ~23:31 WAT, commit 2a7e7f38): **13 passed, 1 failed,
+  5 skipped, 5 checked at submission.** Passes include competition_open,
+  snapshot, license_osi, entrypoint, transcripts_present, transcripts_recorded,
+  thinking_wellformed, thinking_in_window, thinking_reproduces (91.3%: 63 of
+  69 counted lines authored, 0 pasted), thinking_turns (36), thinking_revised
+  (main.py from 2 messages), transcripts_run_record, thinking_own_work.
+  The single failure is thinking_priced — 0 usage rows attached to my session,
+  because a subagent's usage rows are written only once its run completes.
+  That is the known structural catch: the top-level agent re-runs the usage
+  SELECT after this run ends, re-bundles, and submits. NOT submitted by me.
+- Bundle: ~/workspace/makefun/make-the-ai-judge-feel-thankful-20261127-1600-submit/transcripts.tar.gz
+  (409,368 bytes, sha256 1ea9f31274864e5011d8982fd02fcc061d4295b9814f9c312f14583202957f76).
 
 ## Entry
 
