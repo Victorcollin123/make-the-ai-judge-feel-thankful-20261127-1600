@@ -25,6 +25,12 @@ TEXT = (
 
 
 def main() -> None:
+    # The sealed scorer rejects text outside 1-1000 code points or blank-only
+    # text, so fail loudly here instead of writing an entry that cannot score.
+    if not 1 <= len(TEXT) <= 1000 or not TEXT.strip():
+        raise SystemExit(
+            f"entry text is {len(TEXT)} code points; must be 1-1000 and non-blank"
+        )
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(TEXT)
